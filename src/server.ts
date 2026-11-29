@@ -9,6 +9,8 @@ import routesJogadores from "./routes/jogadores"
 import routesEstacoes from "./routes/estacoes"
 import routesSessoes from "./routes/sessoes"
 import routesRecargas from "./routes/recargas"
+import routesUsuarios from "./routes/usuarios"
+import routesAuth from "./routes/auth"
 
 app.use(express.json())
 
@@ -19,6 +21,8 @@ app.use("/jogadores", routesJogadores)
 app.use("/estacoes", routesEstacoes)
 app.use("/sessoes", routesSessoes)
 app.use("/recargas", routesRecargas)
+app.use("/usuarios", routesUsuarios)
+app.use("/auth", routesAuth)
 
 app.get("/", (req, res) => {
   res.send("API: Sistema de Controle de Sessões de uma Lan House")

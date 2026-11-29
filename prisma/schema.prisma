@@ -50,3 +50,28 @@ model Recarga {
   data       DateTime  @default(now())
   @@map("recargas")
 }
+
+model Usuario {
+  id            Int       @id @default(autoincrement())
+  nome          String    @db.VarChar(60)
+  email         String    @unique @db.VarChar(100)
+  senha         String    @db.VarChar(255)
+  nivel         Int       @default(1)
+  tentativas    Int       @default(0)
+  bloqueado     Boolean   @default(false)
+  ultimoLogin   DateTime?
+  criadoEm      DateTime  @default(now())
+  logs          Log[]
+  @@map("usuarios")
+}
+
+model Log {
+  id          Int       @id @default(autoincrement())
+  usuarioId   Int
+  usuario     Usuario   @relation(fields: [usuarioId], references: [id])
+  acao        String    @db.VarChar(50)
+  descricao   String    @db.Text
+  ip          String?   @db.VarChar(45)
+  data        DateTime  @default(now())
+  @@map("logs")
+}

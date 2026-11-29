@@ -3,6 +3,7 @@ import { Router } from "express"
 import { z } from "zod"
 import { enviaExtrato } from "../../lib/email"
 import { tratarErro, errosZod } from "../../lib/erros"
+import { autenticacao, verificaNivel } from "../../lib/middlewares"
 
 const router = Router()
 
@@ -44,7 +45,7 @@ router.get("/:id", async (req, res) => {
   }
 })
 
-router.post("/", async (req, res) => {
+router.post("/", autenticacao, verificaNivel(2), async (req, res) => {
   // #swagger.tags = ['Jogadores']
   // #swagger.summary = 'Cadastra um jogador (saldo inicia em R$ 0,00)'
   const valida = jogadorSchema.safeParse(req.body)
@@ -60,7 +61,7 @@ router.post("/", async (req, res) => {
   }
 })
 
-router.put("/:id", async (req, res) => {
+router.put("/:id", autenticacao, verificaNivel(2), async (req, res) => {
   // #swagger.tags = ['Jogadores']
   // #swagger.summary = 'Altera os dados de um jogador (o saldo só muda por recargas e sessões)'
   const { id } = req.params
@@ -80,7 +81,7 @@ router.put("/:id", async (req, res) => {
   }
 })
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", autenticacao, verificaNivel(3), async (req, res) => {
   // #swagger.tags = ['Jogadores']
   // #swagger.summary = 'Exclui um jogador (somente se não tiver sessões ou recargas)'
   const { id } = req.params

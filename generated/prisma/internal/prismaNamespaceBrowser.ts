@@ -54,7 +54,9 @@ export const ModelName = {
   Jogador: 'Jogador',
   Estacao: 'Estacao',
   Sessao: 'Sessao',
-  Recarga: 'Recarga'
+  Recarga: 'Recarga',
+  Usuario: 'Usuario',
+  Log: 'Log'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -119,6 +121,33 @@ export const RecargaScalarFieldEnum = {
 export type RecargaScalarFieldEnum = (typeof RecargaScalarFieldEnum)[keyof typeof RecargaScalarFieldEnum]
 
 
+export const UsuarioScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  email: 'email',
+  senha: 'senha',
+  nivel: 'nivel',
+  tentativas: 'tentativas',
+  bloqueado: 'bloqueado',
+  ultimoLogin: 'ultimoLogin',
+  criadoEm: 'criadoEm'
+} as const
+
+export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
+
+
+export const LogScalarFieldEnum = {
+  id: 'id',
+  usuarioId: 'usuarioId',
+  acao: 'acao',
+  descricao: 'descricao',
+  ip: 'ip',
+  data: 'data'
+} as const
+
+export type LogScalarFieldEnum = (typeof LogScalarFieldEnum)[keyof typeof LogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -159,4 +188,22 @@ export const RecargaOrderByRelevanceFieldEnum = {
 } as const
 
 export type RecargaOrderByRelevanceFieldEnum = (typeof RecargaOrderByRelevanceFieldEnum)[keyof typeof RecargaOrderByRelevanceFieldEnum]
+
+
+export const UsuarioOrderByRelevanceFieldEnum = {
+  nome: 'nome',
+  email: 'email',
+  senha: 'senha'
+} as const
+
+export type UsuarioOrderByRelevanceFieldEnum = (typeof UsuarioOrderByRelevanceFieldEnum)[keyof typeof UsuarioOrderByRelevanceFieldEnum]
+
+
+export const LogOrderByRelevanceFieldEnum = {
+  acao: 'acao',
+  descricao: 'descricao',
+  ip: 'ip'
+} as const
+
+export type LogOrderByRelevanceFieldEnum = (typeof LogOrderByRelevanceFieldEnum)[keyof typeof LogOrderByRelevanceFieldEnum]
 

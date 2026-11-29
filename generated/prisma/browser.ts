@@ -37,3 +37,13 @@ export type Sessao = Prisma.SessaoModel
  * 
  */
 export type Recarga = Prisma.RecargaModel
+/**
+ * Model Usuario
+ * 
+ */
+export type Usuario = Prisma.UsuarioModel
+/**
+ * Model Log
+ * 
+ */
+export type Log = Prisma.LogModel
